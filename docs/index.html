@@ -7,7 +7,7 @@
   <title>SciDiscoveryBench</title>
   <link rel="canonical" href="https://c60666.github.io/SciDiscoveryBench/">
   <link rel="stylesheet" href="site-assets/style.css?v=13">
-  <script defer src="site-assets/data.js?v=11"></script>
+  <script defer src="site-assets/data.js?v=12"></script>
   <script defer src="site-assets/app.js?v=10"></script>
   <script defer src="site-assets/charts.js?v=11"></script>
 </head>
@@ -53,7 +53,7 @@
   <section class="shell section" id="results" aria-labelledby="results-title">
     <header class="section-head">
       <h2 id="results-title">Benchmark Results</h2>
-      <p>We systematically compare five generation models across 20 AI research harnesses and four scientific disciplines. All proposals are evaluated by GPT-6.2 Sol under a unified four-dimensional rubric, with comparisons conducted on matched paper–harness pairs to ensure consistency across models.</p>
+      <p>Five generation models share 2,000 paper–harness pairs (100 papers × 20 harnesses). GPT-6.2 Sol scores the proposals using the same 16 criteria. We compare models on pairs with complete scores across all five generators.</p>
     </header>
     <section class="figure key-findings" id="key-findings" aria-labelledby="key-findings-title">
       <h3 id="key-findings-title">Key Findings</h3>
@@ -68,7 +68,7 @@
         </li>
         <li>
           <h4>Automated evaluation shows alignment with peer-review evidence.</h4>
-          <p>For 91.8% of papers with complete paired scores, the difference between automated and review-derived total scores is within one point on a ten-point scale.</p>
+          <p>Direct and review-derived totals differ by at most one point on the 0–10 scale for 45 of 49 papers with complete paired scores (91.8%).</p>
         </li>
         <li>
           <h4>Scientific question quality cannot be fully captured by a single score.</h4>
@@ -169,15 +169,15 @@
           <ol class="steps">
             <li>Identify the paper’s central question.</li>
             <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
-            <li>Score the same question from the title and abstract with retrieved literature evidence.</li>
+            <li>Score the same question in a separate call using the title and abstract, without the reviews.</li>
             <li>Compare that score with the review-derived score where both are available.</li>
           </ol>
           <p class="note">Reference scores reflect GPT-6.2 Sol’s interpretation of reviewer text.</p>
         </div>
         <figure class="figure">
-          <h3>Agreement within one point with literature retrieval</h3>
+          <h3>Agreement within one point</h3>
           <div id="review-chart" class="review-chart"></div>
-          <figcaption>GPT-6.2 Sol scores with Crossref evidence compared with review-derived reference scores. Each row shows the share within ±1 point on the 0–10 scale and the number of paired papers.</figcaption>
+          <figcaption>Direct and review-derived total scores agree within one point for <strong>45 of 49 papers (91.8%)</strong>. Each row includes only papers with paired scores for that outcome. <a href="site-assets/review-alignment.csv">Download the alignment results (CSV)</a>.</figcaption>
         </figure>
       </div>
     </div>

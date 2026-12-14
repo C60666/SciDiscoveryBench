@@ -19,7 +19,7 @@ These findings highlight the limitations of evaluating scientific discovery syst
 1. **Generation models have different strengths.** GPT-6.2 Sol leads in feasibility, while Gemini 4 Neon leads in novelty and scientific value.
 2. **Generation cost and proposal quality vary across harnesses.** With the generation model held fixed, harnesses can receive similar overall scores at substantially different generation costs.
 3. **Direct scores show alignment with peer-review evidence.** For 45 of the 49 submissions with complete paired scores, the direct and review-derived totals were within one point on a 0–10 scale.
-4. **The overall score hides differences across dimensions.** In the original alignment analysis, feasibility and scientific value had higher within-one-point agreement than novelty. In a separate matched analysis, literature retrieval improved novelty agreement.
+4. **The overall score hides differences across dimensions.** In the original alignment analysis, feasibility and scientific value had higher within-one-point agreement than novelty.
 
 ## How the benchmark works
 
@@ -32,7 +32,7 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 ## Benchmark results
 
-The table summarizes matched paper–harness pairs with valid scores across all five generation models. Four models used the standardized generation protocol. Qwen3.6-27B used an earlier generation protocol, with its proposals evaluated under the same rubric.
+All five generators share 2,000 paper–harness pairs (100 papers × 20 harnesses). The table reports means over pairs with valid scores for all five generators. Four models used the standardized generation protocol. Qwen3.6-27B used an earlier generation protocol, with its proposals evaluated under the same rubric.
 
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -50,11 +50,9 @@ The validation sample includes **300 OpenReview submissions**, 100 each from ICL
 
 GPT-6.2 Sol maps relevant review passages to rubric scores and leaves unsupported criteria missing. A separate call scores the same central question from the title and abstract. The original analysis has 3,909 supported criterion-level reference scores and 49 complete reference totals. These references reflect how the model interpreted the reviewer comments.
 
-### Literature retrieval
+Direct and review-derived total scores differ by at most one point for **45 of 49 complete pairs (91.8%)**. The Spearman rank correlation for those totals is 0.358. The number of eligible papers varies by dimension because each dimension requires all four criterion scores.
 
-Both arms of the retrieval experiment score the same central question, title, and abstract with the same model and scoring prompt. The retrieval arm adds related work found through model-generated Crossref queries. Novelty agreement within ±1 point rose from **73.5% to 81.5%** across 162 paired submissions, a gain of **8.0 percentage points** (95% paired bootstrap interval **3.1 to 13.6**). Overall agreement was **89.8%** in both arms on 49 complete pairs.
-
-[Project website alignment chart](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Original alignment results](docs/site-assets/review-alignment.csv) · [Retrieval experiment data](docs/site-assets/retrieval-ablation.csv)
+[Project website alignment chart](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Alignment results](docs/site-assets/review-alignment.csv)
 
 ## Reproduce the evaluation
 
@@ -63,7 +61,6 @@ Both arms of the retrieval experiment score the same central question, title, an
 | [Generation prompt](prompts/research_task.txt) | Shared task, structured summary input, and seven-field proposal schema |
 | [Direct scoring prompt](prompts/review_prompt.txt) | Full 16-criterion rubric, score anchors, and output format |
 | [Reviewer mapping prompt](prompts/reviewer_comment_mapping.txt) | Evidence selection, reference scores, and rules for missing criteria |
-| [Retrieval protocol](prompts/README.md#literature-retrieval-ablation) | Shared ablation prompt, Crossref tool schema, and publication-date filters |
 | [Evaluator CLI guide](docs/SCORER.md) | Submission format, model configuration, and score export |
 
 Run an offline input and prompt check with the synthetic example.
