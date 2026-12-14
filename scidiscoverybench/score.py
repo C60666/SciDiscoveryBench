@@ -1,4 +1,4 @@
-"""Score JSONL submissions: python -m asdbench.score --help."""
+"""Score JSONL submissions: python -m scidiscoverybench.score --help."""
 import argparse
 import json
 import math
@@ -100,8 +100,10 @@ def main(argv=None):
     parser.add_argument('--input', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--prompt', type=Path, default=Path(__file__).resolve().parents[1] / 'prompts/review_prompt.txt')
-    parser.add_argument('--base-url', default=os.getenv('ASD_BASE_URL', ''))
-    parser.add_argument('--model', default=os.getenv('ASD_MODEL', 'Qwen3.6-27B'))
+    base_url = os.getenv('SCIDISCOVERYBENCH_BASE_URL', os.getenv('ASD_BASE_URL', ''))
+    parser.add_argument('--base-url', default=base_url)
+    model = os.getenv('SCIDISCOVERYBENCH_MODEL', os.getenv('ASD_MODEL', 'Qwen3.6-27B'))
+    parser.add_argument('--model', default=model)
     parser.add_argument('--workers', type=int, default=5)
     parser.add_argument('--attempts', type=int, default=3)
     parser.add_argument('--timeout', type=float, default=180)
@@ -111,7 +113,7 @@ def main(argv=None):
     parser.add_argument('--omit-thinking-flag', action='store_true')
     parser.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args(argv)
-    args.api_key = os.getenv('ASD_API_KEY', '')
+    args.api_key = os.getenv('SCIDISCOVERYBENCH_API_KEY', os.getenv('ASD_API_KEY', ''))
     if min(args.workers, args.attempts, args.max_tokens, args.max_input_bytes) < 1 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error('workers, attempts, timeout and budgets must be positive')
     if not args.model.strip():
@@ -133,6 +135,7 @@ def main(argv=None):
                 raise ValueError('submission exceeds input byte budget; content was not truncated')
             record['material_sha256'] = digest(canonical(record['material']))
         prompt_hash = digest(raw_prompt)
+        # Keep the signature format so existing runs can still resume.
         signature = digest(canonical({'version': 'asdbench-score-v2', 'prompt': prompt_hash,
             'model': args.model, 'endpoint_sha256': digest(args.base_url), 'temperature': 0,
             'max_tokens': args.max_tokens, 'response_format': args.response_format,

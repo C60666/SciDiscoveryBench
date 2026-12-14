@@ -69,7 +69,7 @@ Both arms of the retrieval experiment score the same central question, title, an
 Run an offline input and prompt check with the synthetic example.
 
 ```bash
-python -m asdbench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
 ```
 
 ## Research harness sources

@@ -27,22 +27,22 @@ python -m venv .venv
 PowerShell：
 
 ```powershell
-$env:ASD_BASE_URL = "https://your-model-service.example/v1"
-$env:ASD_API_KEY = "YOUR_API_KEY"
-$env:ASD_MODEL = "YOUR_MODEL_NAME"
+$env:SCIDISCOVERYBENCH_BASE_URL = "https://your-model-service.example/v1"
+$env:SCIDISCOVERYBENCH_API_KEY = "YOUR_API_KEY"
+$env:SCIDISCOVERYBENCH_MODEL = "YOUR_MODEL_NAME"
 ```
 
 macOS / Linux：
 
 ```bash
-export ASD_BASE_URL="https://your-model-service.example/v1"
-export ASD_API_KEY="YOUR_API_KEY"
-export ASD_MODEL="YOUR_MODEL_NAME"
+export SCIDISCOVERYBENCH_BASE_URL="https://your-model-service.example/v1"
+export SCIDISCOVERYBENCH_API_KEY="YOUR_API_KEY"
+export SCIDISCOVERYBENCH_MODEL="YOUR_MODEL_NAME"
 ```
 
-这些值都要替换成你自己的服务配置。无需鉴权的本地服务可将 `ASD_API_KEY` 留空。`.env.example` 是配置示意，程序不会自动加载 `.env` 文件。不要把真实密钥提交到 Git。
+这些值都要替换成你自己的服务配置。无需鉴权的本地服务可将 `SCIDISCOVERYBENCH_API_KEY` 留空。`.env.example` 是配置示意，程序不会自动加载 `.env` 文件。不要把真实密钥提交到 Git。 已有的 `ASD_*` 配置仍可读取，同时设置时以 `SCIDISCOVERYBENCH_*` 为准。
 
-论文主实验使用 GPT-6.2 Sol 评分。运行时请用 `ASD_MODEL` 或 `--model` 明确指定服务提供的模型名称。命令行保留了历史默认值 Qwen3.6-27B。输出会记录配置的模型名称，比较实验结果时请同时核对模型和 Prompt。
+论文主实验使用 GPT-6.2 Sol 评分。运行时请用 `SCIDISCOVERYBENCH_MODEL` 或 `--model` 明确指定服务提供的模型名称。命令行保留了历史默认值 Qwen3.6-27B。输出会记录配置的模型名称，比较实验结果时请同时核对模型和 Prompt。
 
 ## 3. 准备待评分问题
 
@@ -76,19 +76,19 @@ export ASD_MODEL="YOUR_MODEL_NAME"
 离线检查示例，不联网、不产生模型费用：
 
 ```bash
-python -m asdbench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
 ```
 
 正式评分：
 
 ```bash
-python -m asdbench.score --input examples/submissions.jsonl --output runs/example_scores.jsonl --workers 2
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_scores.jsonl --workers 2
 ```
 
 更换为自己的问题文件：
 
 ```bash
-python -m asdbench.score --input my_submissions.jsonl --output runs/my_scores.jsonl --workers 5
+python -m scidiscoverybench.score --input my_submissions.jsonl --output runs/my_scores.jsonl --workers 5
 ```
 
 `--workers` 是同时评分的任务数，每个任务最多一个在途评分请求；失败最多重试 `--attempts` 次，默认 3 次。并发上限受模型服务限制，先用小规模试跑，不要直接启动全量。温度固定为 0，默认最多生成 2,048 token，要求关闭 thinking。
@@ -96,7 +96,7 @@ python -m asdbench.score --input my_submissions.jsonl --output runs/my_scores.js
 接口不支持 JSON Schema 时，使用以下命令，程序仍会严格校验返回内容：
 
 ```bash
-python -m asdbench.score --input my_submissions.jsonl --output runs/compatible_scores.jsonl --response-format json_object --omit-thinking-flag
+python -m scidiscoverybench.score --input my_submissions.jsonl --output runs/compatible_scores.jsonl --response-format json_object --omit-thinking-flag
 ```
 
 若服务连 JSON mode 都不支持，可将 `--response-format` 设为 `none`。这些选项会改变请求设置，记录在评分签名中。首次运行前选定，避免与已有输出混用。
@@ -104,7 +104,7 @@ python -m asdbench.score --input my_submissions.jsonl --output runs/compatible_s
 更多参数：
 
 ```bash
-python -m asdbench.score --help
+python -m scidiscoverybench.score --help
 ```
 
 ## 5. 查看输出与断点续跑
@@ -143,7 +143,7 @@ CSV 包含身份、16 子项、四维、总分与状态，不包含问题正文�
 
 | 现象 | 处理方式 |
 | --- | --- |
-| 找不到 `asdbench` | 在仓库根目录执行命令；不要直接运行 `asdbench/score.py` |
+| 找不到 `scidiscoverybench` | 在仓库根目录执行命令；不要直接运行 `scidiscoverybench/score.py` |
 | API 根地址错误、404 | 确认地址前缀包含服务需要的 `/v1`，结尾不重复 `/chat/completions` |
 | 401 / 403 | 检查密钥、账户权限及模型授权；不要把密钥贴进 issue |
 | 服务拒绝 JSON Schema 或 thinking 字段 | 使用 `--response-format json_object --omit-thinking-flag` |
@@ -155,7 +155,7 @@ CSV 包含身份、16 子项、四维、总分与状态，不包含问题正文�
 ## 7. 不调用云端的输入检查
 
 ```bash
-python -m asdbench.score --input examples/submissions.jsonl --output runs/input_check.jsonl --prepare-only
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/input_check.jsonl --prepare-only
 python scripts/download_pdfs.py --dry-run --limit 5
 ```
 
