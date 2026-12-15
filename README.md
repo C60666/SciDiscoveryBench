@@ -96,8 +96,6 @@ python scripts/download_pdfs.py --dry-run
 
 Follow the **[scoring guide](examples/README.md#2-configure-an-evaluator)** to connect a Chat Completions endpoint, score the original submission, and export a CSV. You can also [submit your own proposals](examples/README.md#4-score-your-own-proposals).
 
-This release includes the scorer, [prompts](prompts/README.md), paper metadata, and aggregate results. To generate new proposals, supply a structured paper summary to your own model or research harness. The example runs the scoring workflow only. The 20 harness implementations are linked below.
-
 ## Research harness sources
 
 <details>
