@@ -1,10 +1,23 @@
-# SciDiscoveryBench
+<h1 align="center">SciDiscoveryBench</h1>
 
-**Benchmark for AI Scientific Discovery Process**
+<p align="center"><strong>Benchmark for AI Scientific Discovery Process</strong></p>
 
-[Project website](https://c60666.github.io/SciDiscoveryBench/) · [Interactive results](https://c60666.github.io/SciDiscoveryBench/#results) · [Prompts](prompts/README.md) · [Scoring guide](docs/SCORER.md) · [Source papers](docs/site-assets/benchmark-papers.csv)
+<p align="center">
+  <a href="https://c60666.github.io/SciDiscoveryBench/">🌐 Project site</a> &nbsp;·&nbsp;
+  <a href="https://c60666.github.io/SciDiscoveryBench/#results">📊 Interactive results</a> &nbsp;·&nbsp;
+  <a href="data/benchmark-papers.csv">📚 Papers</a> &nbsp;·&nbsp;
+  <a href="prompts/README.md">📝 Prompts</a> &nbsp;·&nbsp;
+  <a href="examples/README.md">🛠️ Scoring guide</a>
+</p>
 
-## Abstract
+**Can AI discover scientific questions worth investigating?** SciDiscoveryBench evaluates how research systems turn a paper into a new question, a hypothesis or conjecture, and a plan that could refute it.
+
+| Source papers | Disciplines | Research harnesses | Generators | Scoring criteria |
+| :---: | :---: | :---: | :---: | :---: |
+| **100** | **4** | **20** | **5** | **16** |
+
+<details>
+<summary><strong>Read the full abstract</strong></summary>
 
 Can AI discover scientific questions worth investigating? Despite recent advances in AI-driven scientific discovery, systematically evaluating the quality of AI-generated research questions remains challenging, particularly across disciplines with different scientific objectives and validation methodologies.
 
@@ -14,25 +27,11 @@ Our experiments reveal distinct trade-offs among research systems. No single gen
 
 These findings highlight the limitations of evaluating scientific discovery systems through a single aggregate score. SciDiscoveryBench provides a unified, multidimensional evaluation framework for characterizing the scientific question discovery capabilities, cost-effectiveness, and evaluation reliability of AI research systems.
 
-## Key findings
-
-1. **Generation models have different strengths.** GPT-6.2 Sol leads in feasibility, while Gemini 4 Neon leads in novelty and scientific value.
-2. **Generation cost and proposal quality vary across harnesses.** With the generation model held fixed, harnesses can receive similar overall scores at substantially different generation costs.
-3. **Direct scores show alignment with peer-review evidence.** For 45 of the 49 submissions with complete paired scores, the direct and review-derived totals were within one point on a 0–10 scale.
-4. **The overall score hides differences across dimensions.** In the original alignment analysis, feasibility and scientific value had higher within-one-point agreement than novelty.
-
-## How the benchmark works
-
-![SciDiscoveryBench workflow and 16-criterion research question rubric](docs/site-assets/benchmark-workflow-detailed.webp)
-
-1. **Sample source papers.** Use 100 arXiv papers, with 25 each from computer science, mathematics, physics, and chemistry. Provide a shared structured summary for each source paper.
-2. **Generate proposals.** Each research harness produces a new question with a motivation, hypothesis or conjecture, validation plan, distinction from the source work, expected contribution, and assumptions and risks. The standardized runs use a shared JSON structure.
-3. **Score the scientific content.** GPT-6.2 Sol scores the proposal without harness labels, generator labels, or internal ratings. Each of the four dimensions averages four equally weighted criteria on a 0–10 scale. The total is `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)`.
-4. **Check agreement with peer reviews.** On a separate OpenReview sample, compare direct scores with reference scores mapped from review passages about the same central question.
+</details>
 
 ## Benchmark results
 
-All five generators share 2,000 paper–harness pairs (100 papers × 20 harnesses). The table reports means over pairs with valid scores for all five generators. Four models used the standardized generation protocol. Qwen3.6-27B used an earlier generation protocol, with its proposals evaluated under the same rubric.
+All five generators share **2,000 paper–harness pairs**. We compare proposals with complete scores across all five generators. GPT-6.2 Sol judges the proposals without generator names, harness labels, or internal ratings.
 
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -42,64 +41,84 @@ All five generators share 2,000 paper–harness pairs (100 papers × 20 harnesse
 | DeepSeek V4.1 Flash | 6.245 | 6.544 | 6.005 | 7.084 | 6.426 |
 | Qwen3.6-27B | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
 
-[Harness scores and intervals](docs/site-assets/framework-means.csv) · [Criterion radar and discipline results](https://c60666.github.io/SciDiscoveryBench/#results) · [Generation cost comparison](https://c60666.github.io/SciDiscoveryBench/#efficiency)
+Higher is better except for raw research risk. Qwen3.6-27B proposals come from an earlier generation protocol and use the same scoring rubric.
+
+- **Quality.** GPT-6.2 Sol leads in feasibility and has the lowest risk. Gemini 4 Neon leads in novelty and scientific value.
+- **Cost.** With GPT-6.2 Sol, IRIS and SciAgents differ by just 0.008 points in mean score. Their recorded charges per 100 proposals are USD 0.56 and USD 7.86, respectively.
+
+[Compare harnesses](data/framework-means.csv) · [Download generation costs](data/gpt-framework-costs.csv) · [Explore costs and scores](https://c60666.github.io/SciDiscoveryBench/#efficiency)
+
+## How it works
+
+![Generation and evaluation of research questions across four disciplines](docs/site-assets/benchmark-workflow-detailed.webp)
+
+1. **Start from the same evidence.** Each workflow receives a structured summary of one paper. The corpus contains 25 papers each from computer science, mathematics, physics, and chemistry.
+2. **Propose one extension.** The [generation task](prompts/research_task.txt) asks for a question, its motivation, a hypothesis or conjecture, and a validation plan with explicit falsification criteria.
+3. **Score the proposal.** The [rubric](prompts/review_prompt.txt) assigns four criteria to each dimension. Each dimension is the mean of its four scores on a 0–10 scale. The total uses unrounded dimensions.
+
+```text
+Overall = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 − Risk)
+```
 
 ## Peer-review alignment
 
-The validation sample includes **300 OpenReview submissions**, 100 each from ICLR, ICML, and NeurIPS 2026. It covers four disciplines and includes 250 accepted and 50 rejected submissions. The analysis uses 774 official reviews with reviewer confidence of at least 4.
+**91.8%** of submissions with complete paired scores have direct and review-derived totals within one point on the 0–10 scale. The Spearman rank correlation for these totals is 0.358.
 
-GPT-6.2 Sol maps relevant review passages to rubric scores and leaves unsupported criteria missing. A separate call scores the same central question from the title and abstract. The original analysis has 3,909 supported criterion-level reference scores and 49 complete reference totals. These references reflect how the model interpreted the reviewer comments.
+The separate OpenReview sample includes 300 submissions from ICLR, ICML, and NeurIPS 2026 and 774 reviews with confidence of at least 4. GPT-6.2 Sol [maps review passages to the rubric](prompts/reviewer_comment_mapping.txt), leaving unsupported criteria missing. A separate call scores the same question using the title and abstract. The model interprets the reviews in this comparison. The reviewers did not assess the generated proposals.
 
-Direct and review-derived total scores differ by at most one point for **45 of 49 complete pairs (91.8%)**. The Spearman rank correlation for those totals is 0.358. The number of eligible papers varies by dimension because each dimension requires all four criterion scores.
+[View agreement by dimension](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Download alignment data](docs/site-assets/review-alignment.csv)
 
-[Project website alignment chart](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Alignment results](docs/site-assets/review-alignment.csv)
+## Quick start
 
-## Reproduce the evaluation
-
-| Resource | Contents |
-| --- | --- |
-| [Generation prompt](prompts/research_task.txt) | Shared task, structured summary input, and seven-field proposal schema |
-| [Direct scoring prompt](prompts/review_prompt.txt) | Full 16-criterion rubric, score anchors, and output format |
-| [Reviewer mapping prompt](prompts/reviewer_comment_mapping.txt) | Evidence selection, reference scores, and rules for missing criteria |
-| [Evaluator CLI guide](docs/SCORER.md) | Submission format, model configuration, and score export |
-
-Run an offline input and prompt check with the synthetic example.
+Use **Python 3.10+** from the repository root. The scorer uses the standard library. These commands validate the synthetic example and preview the paper index offline.
 
 ```bash
 python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
+python scripts/download_pdfs.py --dry-run
 ```
+
+The first command prepares records without assigning scores. The second checks the [versioned index](data/papers.jsonl) without downloading PDFs.
+
+| Task | Resource |
+| --- | --- |
+| Configure an evaluator and export scores | [Scoring guide · 中文](examples/README.md) |
+| Inspect sample inputs | [Synthetic submissions](examples/submissions.jsonl) |
+| Review prompt inputs and outputs | [Prompt reference](prompts/README.md) |
 
 ## Research harness sources
 
+<details>
+<summary><strong>View all 20 systems, papers, repositories, and affiliations</strong></summary>
+
 The two similarly named AI-Researcher systems are distinguished as **HKUDS** and **Stanford**. CycleResearcher's official code is hosted in the **Researcher** repository.
 
-| System | Main affiliations | Paper | Repository |
+| System | Paper | Code | Main affiliations |
 | --- | --- | --- | --- |
-| AI Scientist · Sakana | Sakana AI; University of Oxford; University of British Columbia; Vector Institute | [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) | [Code](https://github.com/SakanaAI/AI-Scientist) |
-| ResearchAgent | KAIST; Microsoft Research; DeepAuto.ai | [ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models](https://arxiv.org/abs/2404.07738) | [Code](https://github.com/JinheonBaek/ResearchAgent) |
-| IdeaScientist | Meta Reality Labs / FAIR; Carnegie Mellon University and collaborators | [IdeaScientist: Orchestrating Agents for Grounded Scientific Ideation](https://arxiv.org/abs/2610.04074) | [Code](https://github.com/jiarui-liu/IdeaScientist) |
-| SciAgents | Massachusetts Institute of Technology; LAMM / Markus Buehler group | [SciAgents: Automating scientific discovery through multi-agent intelligent graph reasoning](https://arxiv.org/abs/2409.05556) | [Code](https://github.com/lamm-mit/SciAgentsDiscovery) |
-| SciMON | University of Illinois Urbana-Champaign; Allen Institute for AI; Hebrew University of Jerusalem | [SciMON: Scientific Inspiration Machines Optimized for Novelty](https://arxiv.org/abs/2305.14259) | [Code](https://github.com/EagleW/Scientific-Inspiration-Machines-Optimized-for-Novelty) |
-| InfAL | University of Virginia, Department of Computer Science | [InfAL: Inference Time Adversarial Learning for Improving Research Ideation](https://aclanthology.org/2025.findings-emnlp.667/) | [Code](https://github.com/amir-hassan25/InfAL) |
-| IDEAgent | Nanyang Technological University; DeCLaRe Lab | [IDEAgent: Agentic Quality-Diversity Search for Research Idea Generation](https://arxiv.org/abs/2607.22375) | [Code](https://github.com/declare-lab/IDEAgent) |
-| IRIS | TCS Research; Yale University | [IRIS: Interactive Research Ideation System for Accelerating Scientific Discovery](https://arxiv.org/abs/2504.16728) | [Code](https://github.com/Anikethh/IRIS-Interactive-Research-Ideation-System) |
-| AI-Researcher · Stanford | Stanford University | [Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers](https://arxiv.org/abs/2409.04109) | [Code](https://github.com/NoviScl/AI-Researcher) |
-| EvoScientist | Huawei; Vrije Universiteit Amsterdam; Leiden University | [EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery](https://arxiv.org/abs/2603.08127) | [Code](https://github.com/EvoScientist/EvoScientist) |
-| CoI-Agent | Alibaba DAMO Academy; Zhejiang University; University of Science and Technology of China | [Chain of Ideas: Revolutionizing Research Via Novel Idea Development with LLM Agents](https://arxiv.org/abs/2410.13185) | [Code](https://github.com/DAMO-NLP-SG/CoI-Agent) |
-| DeepScientist | Westlake University; Yue Zhang and collaborators | [DeepScientist: Advancing Frontier-Pushing Scientific Findings Progressively](https://arxiv.org/abs/2509.26603) | [Code](https://github.com/ResearAI/DeepScientist) |
-| CycleResearcher | Westlake University; Zhejiang University; William & Mary | [CycleResearcher: Improving Automated Research via Automated Review](https://arxiv.org/abs/2411.00816) | [Code](https://github.com/zhu-minjun/Researcher) |
-| MOOSE | Nanyang Technological University; University of Texas at Dallas; Huazhong University of Science and Technology; Singapore University of Technology and Design | [Large Language Models for Automated Open-domain Scientific Hypotheses Discovery](https://arxiv.org/abs/2309.02726) | [Code](https://github.com/ZonglinY/MOOSE) |
-| AutoResearchClaw | University of North Carolina at Chapel Hill; AIMING Lab and collaborators | [AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration](https://arxiv.org/abs/2605.20025) | [Code](https://github.com/aiming-lab/AutoResearchClaw) |
-| DiscoveryRSI | PhAI Labs; Chinese University of Hong Kong; University of Michigan; National University of Singapore and collaborators | [DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses](https://arxiv.org/abs/2610.23839) | [Code](https://github.com/Gen-Verse/DiscoveryRSI) |
-| Dr-Claw | Lehigh University; University of Illinois Chicago; University of Pennsylvania; University of Maryland; University of Notre Dame; University of British Columbia; OpenLAIR | [Dr. Claw: An AI Scientist Workspace for Vibe Research](https://arxiv.org/abs/2609.00365) | [Code](https://github.com/OpenLAIR/dr-claw) |
-| NOVA | Westlake University; Zhejiang University; University of Electronic Science and Technology of China; China Life R&D Center; Carnegie Mellon University; Southeast University; University of Oxford | [Nova: An Iterative Planning and Search Approach to Enhance Novelty and Diversity of LLM Generated Ideas](https://arxiv.org/abs/2410.14255) | [Code](https://github.com/hflyzju/Nova) |
-| AI-Researcher · HKUDS | University of Hong Kong; HKUDS / Chao Huang group | [AI-Researcher: Autonomous Scientific Innovation](https://arxiv.org/abs/2505.18705) | [Code](https://github.com/HKUDS/AI-Researcher) |
-| SciPIP | Zhejiang University; Alibaba Cloud; Zhejiang University of Technology | [SciPIP: An LLM-based Scientific Paper Idea Proposer](https://arxiv.org/abs/2410.23166) | [Code](https://github.com/cheerss/SciPIP) |
+| AI Scientist · Sakana | [The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery](https://arxiv.org/abs/2408.06292) | [Code](https://github.com/SakanaAI/AI-Scientist) | Sakana AI, University of Oxford, University of British Columbia, Vector Institute |
+| ResearchAgent | [ResearchAgent: Iterative Research Idea Generation over Scientific Literature with Large Language Models](https://arxiv.org/abs/2404.07738) | [Code](https://github.com/JinheonBaek/ResearchAgent) | KAIST, Microsoft Research, DeepAuto.ai |
+| IdeaScientist | [IdeaScientist: Orchestrating Agents for Grounded Scientific Ideation](https://arxiv.org/abs/2610.04074) | [Code](https://github.com/jiarui-liu/IdeaScientist) | Meta Reality Labs / FAIR, Carnegie Mellon University and collaborators |
+| SciAgents | [SciAgents: Automating scientific discovery through multi-agent intelligent graph reasoning](https://arxiv.org/abs/2409.05556) | [Code](https://github.com/lamm-mit/SciAgentsDiscovery) | Massachusetts Institute of Technology, LAMM / Markus Buehler group |
+| SciMON | [SciMON: Scientific Inspiration Machines Optimized for Novelty](https://arxiv.org/abs/2305.14259) | [Code](https://github.com/EagleW/Scientific-Inspiration-Machines-Optimized-for-Novelty) | University of Illinois Urbana-Champaign, Allen Institute for AI, Hebrew University of Jerusalem |
+| InfAL | [InfAL: Inference Time Adversarial Learning for Improving Research Ideation](https://aclanthology.org/2025.findings-emnlp.667/) | [Code](https://github.com/amir-hassan25/InfAL) | University of Virginia, Department of Computer Science |
+| IDEAgent | [IDEAgent: Agentic Quality-Diversity Search for Research Idea Generation](https://arxiv.org/abs/2607.22375) | [Code](https://github.com/declare-lab/IDEAgent) | Nanyang Technological University, DeCLaRe Lab |
+| IRIS | [IRIS: Interactive Research Ideation System for Accelerating Scientific Discovery](https://arxiv.org/abs/2504.16728) | [Code](https://github.com/Anikethh/IRIS-Interactive-Research-Ideation-System) | TCS Research, Yale University |
+| AI-Researcher · Stanford | [Can LLMs Generate Novel Research Ideas? A Large-Scale Human Study with 100+ NLP Researchers](https://arxiv.org/abs/2409.04109) | [Code](https://github.com/NoviScl/AI-Researcher) | Stanford University |
+| EvoScientist | [EvoScientist: Towards Multi-Agent Evolving AI Scientists for End-to-End Scientific Discovery](https://arxiv.org/abs/2603.08127) | [Code](https://github.com/EvoScientist/EvoScientist) | Huawei, Vrije Universiteit Amsterdam, Leiden University |
+| CoI-Agent | [Chain of Ideas: Revolutionizing Research Via Novel Idea Development with LLM Agents](https://arxiv.org/abs/2410.13185) | [Code](https://github.com/DAMO-NLP-SG/CoI-Agent) | Alibaba DAMO Academy, Zhejiang University, University of Science and Technology of China |
+| DeepScientist | [DeepScientist: Advancing Frontier-Pushing Scientific Findings Progressively](https://arxiv.org/abs/2509.26603) | [Code](https://github.com/ResearAI/DeepScientist) | Westlake University, Yue Zhang and collaborators |
+| CycleResearcher | [CycleResearcher: Improving Automated Research via Automated Review](https://arxiv.org/abs/2411.00816) | [Code](https://github.com/zhu-minjun/Researcher) | Westlake University, Zhejiang University, William & Mary |
+| MOOSE | [Large Language Models for Automated Open-domain Scientific Hypotheses Discovery](https://arxiv.org/abs/2309.02726) | [Code](https://github.com/ZonglinY/MOOSE) | Nanyang Technological University, University of Texas at Dallas, Huazhong University of Science and Technology, Singapore University of Technology and Design |
+| AutoResearchClaw | [AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration](https://arxiv.org/abs/2605.20025) | [Code](https://github.com/aiming-lab/AutoResearchClaw) | University of North Carolina at Chapel Hill, AIMING Lab and collaborators |
+| DiscoveryRSI | [DiscoveryRSI: Recursively Learning to Discover Valuable Hypotheses](https://arxiv.org/abs/2610.23839) | [Code](https://github.com/Gen-Verse/DiscoveryRSI) | PhAI Labs, Chinese University of Hong Kong, University of Michigan, National University of Singapore and collaborators |
+| Dr-Claw | [Dr. Claw: An AI Scientist Workspace for Vibe Research](https://arxiv.org/abs/2609.00365) | [Code](https://github.com/OpenLAIR/dr-claw) | Lehigh University, University of Illinois Chicago, University of Pennsylvania, University of Maryland, University of Notre Dame, University of British Columbia, OpenLAIR |
+| NOVA | [Nova: An Iterative Planning and Search Approach to Enhance Novelty and Diversity of LLM Generated Ideas](https://arxiv.org/abs/2410.14255) | [Code](https://github.com/hflyzju/Nova) | Westlake University, Zhejiang University, University of Electronic Science and Technology of China, China Life R&D Center, Carnegie Mellon University, Southeast University, University of Oxford |
+| AI-Researcher · HKUDS | [AI-Researcher: Autonomous Scientific Innovation](https://arxiv.org/abs/2505.18705) | [Code](https://github.com/HKUDS/AI-Researcher) | University of Hong Kong, HKUDS / Chao Huang group |
+| SciPIP | [SciPIP: An LLM-based Scientific Paper Idea Proposer](https://arxiv.org/abs/2410.23166) | [Code](https://github.com/cheerss/SciPIP) | Zhejiang University, Alibaba Cloud, Zhejiang University of Technology |
 
 Affiliations describe the original authorship and do not imply participation in or endorsement of this benchmark.
 
-## License and notices
+</details>
 
-Original code, documentation, rubric, and project-authored compilation content are released under the **MIT License**. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+## License
 
-Original arXiv metadata, paper full texts, and third-party systems retain their own licenses. Citing a system's paper or repository does not relicense its implementation under MIT. The third-party notices explain the applicable boundaries.
+Project-authored code and materials are available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for paper metadata, PDF access, and upstream research systems.

@@ -6,7 +6,7 @@ The project's original code, documentation, rubric, figures, and compilation con
 
 ## Paper metadata
 
-Paper identity, titles, abstracts, authors, and version information originate from [arXiv](https://arxiv.org/). arXiv's [metadata license statement](https://info.arxiv.org/help/license/index.html#metadata-license) specifies CC0 for its metadata. Original source fields and version links are retained in `data/papers.jsonl`; project-authored sampling labels are covered by the project's MIT license.
+Paper identifiers, titles, and version information originate from [arXiv](https://arxiv.org/). arXiv's [metadata license statement](https://info.arxiv.org/help/license/index.html#metadata-license) specifies CC0 for its metadata. The [paper index](data/papers.jsonl) records the benchmark versions, links and checksums. The project's MIT license covers the project-authored discipline labels.
 
 ## Paper PDFs
 
@@ -16,13 +16,12 @@ If full texts are distributed in a future release, their exact versions, license
 
 ## Research systems
 
-The 20 original papers, affiliations, and official repositories are listed in the [README](README.md#system-sources). These are source attributions, not claims of endorsement. No third-party system source code, weights, or datasets are bundled; their original terms continue to apply.
+The 20 original papers, affiliations, and official repositories are listed in the [README](README.md#research-harness-sources). These are source attributions, not claims of endorsement. No third-party system source code, weights, or datasets are bundled; their original terms continue to apply.
 
 For example, [IdeaScientist's upstream LICENSE](https://github.com/jiarui-liu/IdeaScientist/blob/main/LICENSE) is CC BY-NC 4.0 and includes a noncommercial restriction. This benchmark cites that system without redistributing or relicensing its implementation.
 
 ## Evaluation records and figures
 
-The README leaderboard summarizes scores averaged over three Qwen3.6-27B evaluation runs. Individual generated questions and scores are not bundled. The evaluator is an independent client implementation using the archived rubric's weighting, rounding, and missing-value rules.
+The [benchmark results](README.md#benchmark-results) summarize proposals evaluated with GPT-6.2 Sol. The repository provides aggregate scores, the shared rubric, and synthetic examples. Individual evaluation records and reviewer comments are excluded.
 
-The two PNGs in `assets/` are project figures: a three-run Qwen system-score comparison and an English word cloud built from the full paper corpus. They are not figures copied from another benchmark.
-
+The workflow diagram and topic word cloud in `docs/site-assets/` are project figures. The word cloud summarizes terms in the benchmark papers.

@@ -155,7 +155,7 @@ function setupRadar() {
 }
 
 const gptPoints = frameworkNames.map(name => {
-  const [, cost] = benchmark.generationRuns.GPT[name];
+  const cost = benchmark.gptCostPer100[name];
   return {name, cost, perProposal: cost / 100, total: frameworkScores.GPT.get(name)[0]};
 }).sort((a, b) => b.total - a.total)
   .map((row, i) => ({...row, rank: i + 1}));
