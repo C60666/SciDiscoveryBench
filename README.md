@@ -70,20 +70,33 @@ The separate OpenReview sample includes 300 submissions from ICLR, ICML, and Neu
 
 ## Quick start
 
-Use **Python 3.10+** from the repository root. The scorer uses the standard library. These commands validate the synthetic example and preview the paper index offline.
+**Try the scorer offline with Python 3.10 or newer.** The command-line tools use only the Python standard library. You can validate a sample and inspect the paper index without an API key, a GPU, or any package installation.
+
+### 1. Get the repository
 
 ```bash
+git clone https://github.com/C60666/SciDiscoveryBench.git
+cd SciDiscoveryBench
+```
+
+You can also [download the ZIP](https://github.com/C60666/SciDiscoveryBench/archive/refs/heads/main.zip), extract it, and open a terminal in `SciDiscoveryBench-main`. Run the commands below from the folder containing `scidiscoverybench/`, `examples/`, and `scripts/`. If needed, replace `python` with `python3` on macOS or Linux, or `py -3` on Windows.
+
+### 2. Check the example and paper index
+
+```bash
+python --version
 python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
 python scripts/download_pdfs.py --dry-run
 ```
 
-The first command prepares records without assigning scores. The second checks the [versioned index](data/papers.jsonl) without downloading PDFs.
+- The first check validates [one synthetic proposal](examples/submissions.jsonl) and creates `runs/example_prepared.jsonl` with `status` set to `prepared`. Use a new output filename to repeat this check.
+- The dry run reads the [paper index](data/papers.jsonl). Expect `"files": 100` and `"network_requests": 0`. It leaves the PDFs on arXiv.
 
-| Task | Resource |
-| --- | --- |
-| Configure an evaluator and export scores | [Scoring guide · 中文](examples/README.md) |
-| Inspect sample inputs | [Synthetic submissions](examples/submissions.jsonl) |
-| Review prompt inputs and outputs | [Prompt reference](prompts/README.md) |
+### 3. Get scores
+
+Follow the **[scoring guide](examples/README.md#2-configure-an-evaluator)** to connect a Chat Completions endpoint, score the original submission, and export a CSV. You can also [submit your own proposals](examples/README.md#4-score-your-own-proposals).
+
+This release includes the scorer, [prompts](prompts/README.md), paper metadata, and aggregate results. To generate new proposals, supply a structured paper summary to your own model or research harness. The example runs the scoring workflow only. The 20 harness implementations are linked below.
 
 ## Research harness sources
 

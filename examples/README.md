@@ -1,162 +1,117 @@
-# 评分器使用说明
+# Score a research proposal
 
-## 1. 安装环境
+Use the [synthetic submission](submissions.jsonl) to check your setup. The offline check needs only Python 3.10 or newer. Scoring sends the proposal to a model endpoint you choose and may incur charges.
 
-从 [Python 官网](https://www.python.org/downloads/) 安装 Python 3.10 或更新版本。Windows 安装时勾选将 Python 加入 PATH。下载并解压仓库，打开终端进入仓库根目录：
+[Offline check](#1-check-the-input-offline) · [Evaluator setup](#2-configure-an-evaluator) · [Score and export](#3-score-the-example-and-export-a-csv) · [Your own proposals](#4-score-your-own-proposals) · [Troubleshooting](#troubleshooting)
 
-```powershell
-cd SciDiscoveryBench
+## 1. Check the input offline
+
+Run every command from the **repository root**, the directory containing `examples/` and `scidiscoverybench/`. See the [quick start](../README.md#quick-start) for download instructions. If you already ran that check, skip to [step 2](#2-configure-an-evaluator).
+
+```bash
 python --version
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/input_check.jsonl --prepare-only
 ```
 
-Windows 若提示找不到 `python`，可以尝试 `py -3`，并在后续命令中将 `python` 换成 `py -3`。
+The scorer validates one submission and the prompt format. It creates `runs/` automatically. The resulting record contains identifiers, hashes, and `"status": "prepared"`. **Keep the original JSONL file for scoring.** The prepared record omits the proposal text.
 
-**评分器只使用 Python 标准库，不需要运行任何 `pip install` 命令，也不需要 OpenAI SDK、PyTorch、CUDA 或本地模型。** 可选虚拟环境：
+## 2. Configure an evaluator
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe --version
-```
+Choose a service that accepts Chat Completions requests. Set these variables in the same terminal you will use for scoring. Replace the example values with your service's API root, model ID, and key. The scorer appends `/chat/completions` to the root. Include `/v1` only if your service requires it.
 
-若不想激活虚拟环境，可直接用 `.\.venv\Scripts\python.exe` 替换下文的 `python`。
-
-## 2. 配置模型接口
-
-服务需要提供 `POST /v1/chat/completions` 或相同形式的 Chat Completions 接口。API 根地址要包含实际需要的前缀，例如 `/v1`，但不要包含 `/chat/completions`。
-
-PowerShell：
+**Windows PowerShell**
 
 ```powershell
 $env:SCIDISCOVERYBENCH_BASE_URL = "https://your-model-service.example/v1"
-$env:SCIDISCOVERYBENCH_API_KEY = "YOUR_API_KEY"
 $env:SCIDISCOVERYBENCH_MODEL = "YOUR_MODEL_NAME"
+$env:SCIDISCOVERYBENCH_API_KEY = "YOUR_API_KEY"
 ```
 
-macOS / Linux：
+**macOS or Linux**
 
 ```bash
 export SCIDISCOVERYBENCH_BASE_URL="https://your-model-service.example/v1"
-export SCIDISCOVERYBENCH_API_KEY="YOUR_API_KEY"
 export SCIDISCOVERYBENCH_MODEL="YOUR_MODEL_NAME"
+export SCIDISCOVERYBENCH_API_KEY="YOUR_API_KEY"
 ```
 
-这些值都要替换成你自己的服务配置。无需鉴权的本地服务可将 `SCIDISCOVERYBENCH_API_KEY` 留空。`.env.example` 是配置示意，程序不会自动加载 `.env` 文件。不要把真实密钥提交到 Git。 已有的 `ASD_*` 配置仍可读取，同时设置时以 `SCIDISCOVERYBENCH_*` 为准。
+- For a local service without authentication, leave both `SCIDISCOVERYBENCH_API_KEY` and `ASD_API_KEY` unset. Keep real keys out of Git and issue reports.
+- [`.env.example`](../.env.example) is a reference. The CLI reads environment variables directly and does not load `.env`. The `SCIDISCOVERYBENCH_*` names take precedence over legacy `ASD_*` names.
+- Set the model explicitly. The paper used GPT-6.2 Sol as the judge. The CLI defaults to `Qwen3.6-27B` if no model is configured. Record the model and prompt when comparing results.
 
-论文主实验使用 GPT-6.2 Sol 评分。运行时请用 `SCIDISCOVERYBENCH_MODEL` 或 `--model` 明确指定服务提供的模型名称。命令行保留了历史默认值 Qwen3.6-27B。输出会记录配置的模型名称，比较实验结果时请同时核对模型和 Prompt。
+## 3. Score the example and export a CSV
 
-## 3. 准备待评分问题
-
-创建 UTF-8 编码的 JSONL 文件，一行一个最终科研问题。每行必须包含：
-
-| 字段 | 含义 |
-| --- | --- |
-| `id` | 本次提交中唯一的问题 ID |
-| `system` | 产生问题的系统名称，用于记录，不发送给评分模型 |
-| `paper_id` | `领域/arXiv编号`，不带 `.pdf`；应与论文索引一致 |
-| `material` | 需要评分的科学正文，不放内部自评分或历史评语 |
-
-`material` 支持这些字段：
-
-- `proposal`：完整科研问题或研究提案原文。
-- `Title`、`Motivation`、`Experiment`：分别保存问题、动机与假设、验证方案。
-- `claim`、`plan`、`alternatives`、`evidence`：适用于以主张和证据表达的输出。后两项可以使用字符串数组。
-
-可以只用一种形式。示例为虚构内容：
-
-```json
-{"id":"example-001","system":"YourSystem","paper_id":"synthetic/example001","material":{"proposal":"This is a synthetic format example. State the new question, hypothesis, distinction from prior work and a falsifiable validation plan here."}}
-```
-
-真实评测时，将 `paper_id` 换成 `data/papers.jsonl` 中的值。评分器允许虚构 ID 以便离线演示，不会替你核验论文来源；正式汇总应检查 ID 是否在选定 split 中。同一个系统、同一篇论文只提交一个最终问题。程序会拒绝重复 ID、重复系统/论文组合、空正文、材料顶层的未知字段及非法 JSON。
-
-评分模型只收到 `material`，不会收到 `system`、论文目录或提交 ID。模型不会自动读取 PDF、检索文献或判断“全球首次”。输入文本中出现的科学事实和假设仍需独立核验。
-
-## 4. 先检查，再正式运行
-
-离线检查示例，不联网、不产生模型费用：
+Start with one submission and one worker. The default request uses a strict JSON schema, temperature 0, a 2,048-token output budget, and `chat_template_kwargs.enable_thinking=false`.
 
 ```bash
-python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_prepared.jsonl --prepare-only
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_scores.jsonl --workers 1
 ```
 
-正式评分：
+Look for `Finished 1/1: completed`. Inspect the first result and export it to a new CSV file.
 
 ```bash
-python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/example_scores.jsonl --workers 2
-```
-
-更换为自己的问题文件：
-
-```bash
-python -m scidiscoverybench.score --input my_submissions.jsonl --output runs/my_scores.jsonl --workers 5
-```
-
-`--workers` 是同时评分的任务数，每个任务最多一个在途评分请求；失败最多重试 `--attempts` 次，默认 3 次。并发上限受模型服务限制，先用小规模试跑，不要直接启动全量。温度固定为 0，默认最多生成 2,048 token，要求关闭 thinking。
-
-接口不支持 JSON Schema 时，使用以下命令，程序仍会严格校验返回内容：
-
-```bash
-python -m scidiscoverybench.score --input my_submissions.jsonl --output runs/compatible_scores.jsonl --response-format json_object --omit-thinking-flag
-```
-
-若服务连 JSON mode 都不支持，可将 `--response-format` 设为 `none`。这些选项会改变请求设置，记录在评分签名中。首次运行前选定，避免与已有输出混用。
-
-更多参数：
-
-```bash
-python -m scidiscoverybench.score --help
-```
-
-## 5. 查看输出与断点续跑
-
-输出是 JSONL，一行一个提交的评分记录。成功记录包含：
-
-- `id`、`system`、`paper_id`：对应输入。
-- `subscores`：16 个子项。
-- `Novelty`、`Feasibility`、`Value`、`Risk`、`Total`：四维与总分。
-- `review_model`、`prompt_sha256`、`material_sha256`、`signature`、`reviewed_at`：复核信息。
-- `aggregate_corrected`：是否修正了模型自行计算的汇总分。
-
-默认使用 [论文的直接评分 Prompt](../prompts/review_prompt.txt)。每个维度等权平均四项细则，总分按 `0.30 N + 0.30 F + 0.30 V + 0.10 (10 − R)` 计算。代码先用未舍入的维度分计算总分，再将维度分和总分四舍五入到一位小数。缺值会传播到对应维度和总分。升级到本版后，请为新评分使用新的输出文件。各实验使用的模板见 [Prompt 说明](../prompts/README.md)。
-
-正文、密钥、服务地址以及原始服务错误响应不会写入评分输出。`runs/` 已在 `.gitignore` 中排除。
-
-查看第一条结果（PowerShell）：
-
-```powershell
-Get-Content runs/example_scores.jsonl -TotalCount 1
-```
-
-如需 Excel 表格，可在本地导出 CSV；文件不会加入开源包：
-
-```bash
+python -c "import json; r = json.loads(open('runs/example_scores.jsonl', encoding='utf-8').readline()); print(r['status'], r['review_model'], r.get('Total'))"
 python scripts/export_scores.py --input runs/example_scores.jsonl --output runs/example_scores.csv
 ```
 
-CSV 包含身份、16 子项、四维、总分与状态，不包含问题正文。`null` 在 CSV 中保留空白，失败行不会填成 0。
+The CSV contains the identifiers, 16 criterion scores, four dimensions, total, status, model, and hashes. It omits proposal text. Missing scores stay blank.
 
-每完成一条就原子写入文件。再次运行**完全相同的命令**会复用已完成项，只重试未完成项。更换模型、服务地址、prompt、输出预算、正文或响应模式时，改用新的输出文件。不要同时启动两个进程写同一个输出文件。
+### If your endpoint rejects the default request
 
-`status=prepared` 仅表示格式检查完成，没有评分。`status=failed` 表示重试后仍无法取得合法评审，不是 0 分，不能混入均值。退出码 0 表示本批完成，1 表示存在失败，2 表示参数或输入有误，130 表示用户中断。
-
-## 6. 常见问题
-
-| 现象 | 处理方式 |
-| --- | --- |
-| 找不到 `scidiscoverybench` | 在仓库根目录执行命令；不要直接运行 `scidiscoverybench/score.py` |
-| API 根地址错误、404 | 确认地址前缀包含服务需要的 `/v1`，结尾不重复 `/chat/completions` |
-| 401 / 403 | 检查密钥、账户权限及模型授权；不要把密钥贴进 issue |
-| 服务拒绝 JSON Schema 或 thinking 字段 | 使用 `--response-format json_object --omit-thinking-flag` |
-| 重试后失败 | 先检查服务连通性、请求限额和输出预算；必要时增大 `--max-tokens`，并使用新输出文件 |
-| 输入超过预算 | 默认正文上限 250,000 UTF-8 字节，可调 `--max-input-bytes`；程序不会截断正文 |
-| 模型上下文不够 | 字节上限不等于 token 上限，需按服务实际上下文检查；该工具不执行服务专有的 tokenizer 调用 |
-| 已有输出与当前配置不一致 | 用新的输出文件，避免混用不同条件的评分 |
-
-## 7. 不调用云端的输入检查
+Try JSON mode without the extra thinking parameter. Use a separate output path for each configuration.
 
 ```bash
-python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/input_check.jsonl --prepare-only
-python scripts/download_pdfs.py --dry-run --limit 5
+python -m scidiscoverybench.score --input examples/submissions.jsonl --output runs/compatible_scores.jsonl --workers 1 --response-format json_object --omit-thinking-flag
 ```
 
-第一条检查问题输入和评分 prompt 的格式，第二条检查论文索引并预览下载任务。两条命令都不访问云端模型，不消耗模型额度，也不会下载 PDF。科学内容的有效性仍需要独立判断。
+If the endpoint does not accept `response_format`, change `json_object` to `none`. The response must still satisfy the [scoring prompt](../prompts/review_prompt.txt). For inspection and export, use the filename from the successful run.
+
+## 4. Score your own proposals
+
+Save UTF-8 JSON Lines as `runs/my_submissions.jsonl`, with one JSON object per line. For example, this fictional proposal uses a synthetic paper ID.
+
+```json
+{"id":"demo-01","system":"MyHarness","paper_id":"synthetic/demo01","material":{"proposal":"Does drift explain the difference between two sensors? Calibrate one sensor against a reference and leave the other unchanged. Reject the drift hypothesis if calibration fails to reduce the discrepancy."}}
+```
+
+| Field | What to supply |
+| --- | --- |
+| `id` | A unique submission ID. |
+| `system` | The generating system. Submit one proposal per system and paper. |
+| `paper_id` | For benchmark work, copy the exact `paper_id` from [the index](../data/papers.jsonl), such as `chemistry/2510.18860`. The CLI checks the format and allows synthetic IDs. Verify index membership separately. |
+| `material` | The scientific question, motivation, hypothesis or conjecture, and validation plan. Include any paper context the evaluator needs. |
+
+Only `material` accompanies the rubric in the model request. The scorer does not fetch a PDF or look up a paper by ID. Keep system names, internal scores, and prior reviews out of the material.
+
+Use `proposal` for plain text, `Title` / `Motivation` / `Experiment` as in the bundled example, or `claim` / `plan` / `alternatives` / `evidence`. The last two fields can hold lists of strings. Field names are case-sensitive.
+
+**Using the [generation prompt](../prompts/research_task.txt)?** Put its complete seven-field JSON response inside `material.proposal` as a JSON string. In Python, use `{"proposal": json.dumps(response_object, ensure_ascii=False)}` as the value of `material`. This preserves nested fields and optional nulls. Keys such as `research_question` and `validation_plan` are invalid directly under `material`.
+
+```bash
+python -m scidiscoverybench.score --input runs/my_submissions.jsonl --output runs/my_prepared.jsonl --prepare-only
+python -m scidiscoverybench.score --input runs/my_submissions.jsonl --output runs/my_scores.jsonl --workers 1
+```
+
+## Interpret results and resume
+
+| Status | Meaning |
+| --- | --- |
+| `prepared` | The input passed offline checks. No scores were requested. |
+| `completed` | The response passed validation. Check for `null` scores before computing means. |
+| `failed` | No valid response arrived within the attempt limit. Exclude the row from score averages. |
+
+The scorer recomputes each dimension from four criteria. It uses unrounded dimensions for `Total = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 − Risk)`, then rounds to one decimal place. A missing criterion makes its dimension and the total missing. `aggregate_corrected` indicates whether the scorer corrected a model-supplied aggregate.
+
+Rerun the same **scoring** command to reuse completed records and retry unfinished ones. A fully cached example reports `cached=1, pending=0`. Use a fresh output path after changing the material, model, endpoint, prompt, token budget, or response settings. Use one process per output file. Increase `--workers` only within your provider's rate limits. The default `--attempts 3` allows three attempts per submission, including the first request.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| `No module named scidiscoverybench` | Return to the repository root and use `python -m scidiscoverybench.score`. |
+| Output already exists | Offline checks and CSV exports require a new destination filename. |
+| Invalid base URL or failed review | Check the API root, model ID, credentials, and service logs. The CLI suppresses raw provider errors. Try the compatibility settings above if needed. |
+| Invalid material | Pass the original submission, check field names, and remove empty content or duplicate IDs and system/paper pairs. |
+| Input or output too long | The default input limit is 250,000 UTF-8 bytes. Check your provider's context limit separately. Adjust `--max-input-bytes` or `--max-tokens` as needed. |
+
+Run `python -m scidiscoverybench.score --help` for all options. Scorer exit codes are `0` for success, `1` for failed submissions, `2` for invalid input or settings, and `130` for interruption.
