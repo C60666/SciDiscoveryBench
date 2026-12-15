@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://c60666.github.io/SciDiscoveryBench/">🌐 Project site</a> &nbsp;·&nbsp;
   <a href="https://c60666.github.io/SciDiscoveryBench/#results">📊 Interactive results</a> &nbsp;·&nbsp;
-  <a href="data/benchmark-papers.csv">📚 Papers</a> &nbsp;·&nbsp;
+  <a href="data/papers.jsonl">📚 Papers</a> &nbsp;·&nbsp;
   <a href="prompts/README.md">📝 Prompts</a> &nbsp;·&nbsp;
   <a href="examples/README.md">🛠️ Scoring guide</a>
 </p>
@@ -46,7 +46,7 @@ Higher is better except for raw research risk. Qwen3.6-27B proposals come from a
 - **Quality.** GPT-6.2 Sol leads in feasibility and has the lowest risk. Gemini 4 Neon leads in novelty and scientific value.
 - **Cost.** With GPT-6.2 Sol, IRIS and SciAgents differ by just 0.008 points in mean score. Their recorded charges per 100 proposals are USD 0.56 and USD 7.86, respectively.
 
-[Compare harnesses](data/framework-means.csv) · [Download generation costs](data/gpt-framework-costs.csv) · [Explore costs and scores](https://c60666.github.io/SciDiscoveryBench/#efficiency)
+[Compare harnesses](https://c60666.github.io/SciDiscoveryBench/#results) · [Explore costs and scores](https://c60666.github.io/SciDiscoveryBench/#efficiency)
 
 ## How it works
 
@@ -74,7 +74,7 @@ With literature retrieval, **50 of 52 submissions (96.2%)** with complete paired
 
 The OpenReview sample includes 300 submissions from ICLR, ICML, and NeurIPS 2026 and 774 reviews with confidence of at least 4. GPT-6.2 Sol [maps review passages to the rubric](prompts/reviewer_comment_mapping.txt) to construct reference scores. A separate scoring route uses the same central question, the paper title and abstract, and results from model-directed Crossref queries. Each row includes submissions for which both scores are available. Reviewer comments are the evidence for the mapped scores.
 
-[View agreement by dimension](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Download alignment data](docs/site-assets/review-alignment.csv)
+[View agreement by dimension](https://c60666.github.io/SciDiscoveryBench/#peer-review)
 
 ## Quick start
 
@@ -140,4 +140,4 @@ Affiliations describe the original authorship and do not imply participation in 
 
 ## License
 
-Project-authored code and materials are available under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for paper metadata, PDF access, and upstream research systems.
+Project-authored code and materials are available under the [MIT License](LICENSE). See [third-party notices](docs/legal/third-party-notices.md) for paper metadata, PDF access, and upstream research systems.
