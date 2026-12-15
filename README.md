@@ -23,7 +23,7 @@ Can AI discover scientific questions worth investigating? Despite recent advance
 
 We introduce **SciDiscoveryBench**, a cross-disciplinary benchmark for evaluating the ability of AI research systems to formulate meaningful and testable scientific questions. SciDiscoveryBench comprises 100 scientific papers evenly distributed across computer science, mathematics, physics, and chemistry, and evaluates 20 research harnesses and five generation models. Each system is tasked with identifying a research question that extends existing work and developing a corresponding validation plan. To enable systematic comparison, we establish a unified evaluation rubric consisting of 16 criteria across four dimensions: novelty, feasibility, scientific value, and research risk. We further assess the alignment of automated evaluation with peer-review evidence using an independent collection of 300 OpenReview submissions and 774 high-confidence reviews.
 
-Our experiments reveal distinct trade-offs among research systems. No single generation model leads across all evaluation dimensions, while different harnesses operating with the same generation model can achieve comparable overall scores at substantially different generation costs. In the peer-review alignment analysis, automated and review-derived total scores differ by no more than one point on a ten-point scale for 91.8% of papers with complete paired scores, with stronger agreement in feasibility and scientific value than in novelty.
+Our experiments reveal distinct trade-offs among research systems. No single generation model leads across all evaluation dimensions, while different harnesses operating with the same generation model can achieve comparable overall scores at substantially different generation costs. In the peer-review alignment analysis, direct scores with literature retrieval and review-derived scores differ by at most one point on a ten-point scale for 50 of 52 submissions with complete paired totals (96.2%). Agreement is higher for feasibility and scientific value than for novelty.
 
 These findings highlight the limitations of evaluating scientific discovery systems through a single aggregate score. SciDiscoveryBench provides a unified, multidimensional evaluation framework for characterizing the scientific question discovery capabilities, cost-effectiveness, and evaluation reliability of AI research systems.
 
@@ -62,9 +62,17 @@ Overall = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 �
 
 ## Peer-review alignment
 
-**91.8%** of submissions with complete paired scores have direct and review-derived totals within one point on the 0–10 scale. The Spearman rank correlation for these totals is 0.358.
+With literature retrieval, **50 of 52 submissions (96.2%)** with complete paired totals are within one point on the 0–10 scale. The Spearman rank correlation for these totals is 0.524.
 
-The separate OpenReview sample includes 300 submissions from ICLR, ICML, and NeurIPS 2026 and 774 reviews with confidence of at least 4. GPT-6.2 Sol [maps review passages to the rubric](prompts/reviewer_comment_mapping.txt), leaving unsupported criteria missing. A separate call scores the same question using the title and abstract. The model interprets the reviews in this comparison. The reviewers did not assess the generated proposals.
+| Outcome | Paired papers | Within one point |
+| --- | ---: | ---: |
+| Novelty | 170 | 74.7% |
+| Feasibility | 144 | 86.8% |
+| Scientific value | 116 | 83.6% |
+| Research risk | 188 | 85.1% |
+| Overall | 52 | 96.2% |
+
+The OpenReview sample includes 300 submissions from ICLR, ICML, and NeurIPS 2026 and 774 reviews with confidence of at least 4. GPT-6.2 Sol [maps review passages to the rubric](prompts/reviewer_comment_mapping.txt) to construct reference scores. A separate scoring route uses the same central question, the paper title and abstract, and results from model-directed Crossref queries. Each row includes submissions for which both scores are available. Reviewer comments are the evidence for the mapped scores.
 
 [View agreement by dimension](https://c60666.github.io/SciDiscoveryBench/#peer-review) · [Download alignment data](docs/site-assets/review-alignment.csv)
 
