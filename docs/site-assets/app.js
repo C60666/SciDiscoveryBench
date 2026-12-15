@@ -56,11 +56,21 @@ function renderReviewChart() {
   const names = { Novelty: "Novelty", Feasibility: "Feasibility", Value: "Scientific value", Risk: "Research risk", Total: "Overall" };
   byId("review-criterion-count").textContent = benchmark.reviewCoverage.items.toLocaleString("en-US");
   byId("review-total-count").textContent = benchmark.reviewCoverage.totals;
-  byId("review-chart").innerHTML = benchmark.review.map(([key, , agreement]) =>
-    `<div class="review-row"><span class="review-label">${names[key]}</span>
-      <span class="track" aria-hidden="true"><span style="width:${agreement}%"></span></span>
-      <span class="review-value">${agreement.toFixed(1)}%</span></div>`
-  ).join("");
+  const rows = benchmark.review.map(([key, earlier, current]) => {
+    const change = current - earlier;
+    const signedChange = `${change > 0 ? "+" : ""}${change.toFixed(1)} pp`;
+    return `<tr><th scope="row">${names[key]}</th>
+      <td class="review-scale-cell" aria-hidden="true"><span class="review-scale" style="--earlier:${earlier}%; --current:${current}%">
+        <span class="review-scale-fill"></span><span class="review-scale-mark"></span></span></td>
+      <td>${earlier.toFixed(1)}%</td><td>${current.toFixed(1)}%</td><td class="review-change">${signedChange}</td></tr>`;
+  }).join("");
+  byId("review-chart").innerHTML = `<table class="review-table" aria-labelledby="review-chart-title">
+    <colgroup><col class="review-dimension-col"><col class="review-scale-col"><col class="review-score-col">
+      <col class="review-score-col"><col class="review-change-col"></colgroup>
+    <thead><tr><th scope="col">Dimension</th><th class="review-scale-cell" aria-hidden="true"></th>
+      <th scope="col">Earlier<br>No retrieval</th><th scope="col">With retrieval</th>
+      <th scope="col" title="Change in percentage points, calculated before rounding">Change</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
 }
 
 const generators = Object.entries(benchmark.models).sort((a, b) => b[1].mean[0] - a[1].mean[0]);
