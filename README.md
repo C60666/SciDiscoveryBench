@@ -31,8 +31,6 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 ## Benchmark results
 
-The benchmark contains **2,000 planned paper–harness pairs**. The comparison uses the **1,999 pairs** with complete scores across all five generators. GPT-6.2 Sol judges the proposals without generator names, harness labels, or internal ratings.
-
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6.2 Sol | **6.937** | 6.573 | **7.572** | 7.190 | **4.633** |
@@ -40,13 +38,6 @@ The benchmark contains **2,000 planned paper–harness pairs**. The comparison u
 | Claude Sonnet 5.5 | 6.272 | 6.748 | 5.791 | 7.223 | 6.565 |
 | DeepSeek V4.1 Flash | 6.247 | 6.544 | 6.005 | 7.084 | 6.426 |
 | Qwen3.6-27B | 5.637 | 5.844 | 5.360 | 6.535 | 6.851 |
-
-Higher is better except for raw research risk. Qwen3.6-27B proposals come from an earlier generation protocol and use the same scoring rubric.
-
-- **Quality.** GPT-6.2 Sol leads in feasibility and has the lowest risk. Gemini 4 Neon leads in novelty and scientific value.
-- **Cost.** With GPT-6.2 Sol, IRIS and SciAgents differ by just 0.009 points in mean score. Their recorded charges per 100 proposals are USD 0.56 and USD 7.86, respectively.
-
-[Compare harnesses](https://c60666.github.io/SciDiscoveryBench/#results) · [Explore costs and scores](https://c60666.github.io/SciDiscoveryBench/#efficiency)
 
 ## How it works
 
