@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://c60666.github.io/SciDiscoveryBench/">
   <link rel="stylesheet" href="site-assets/style.css?v=15">
   <script defer src="site-assets/data.js?v=16"></script>
-  <script defer src="site-assets/app.js?v=12"></script>
+  <script defer src="site-assets/app.js?v=13"></script>
   <script defer src="site-assets/charts.js?v=12"></script>
 </head>
 <body>
@@ -164,14 +164,6 @@
         <div class="review-copy">
           <p class="review-count"><strong>774</strong> retained reviews</p>
           <p>300 submissions, with 100 each from ICLR, ICML, and NeurIPS 2026. The sample covers four disciplines and includes 250 accepted and 50 rejected submissions. Each submission has at least two official reviews with confidence of 4 or higher.</p>
-          <p>GPT-6.2 Sol produced <span id="review-criterion-count">3,928</span> of 4,800 possible reference criterion scores and <span id="review-total-count">52</span> complete reference totals.</p>
-          <ol class="steps">
-            <li>Identify the paper’s central question.</li>
-            <li>Map relevant passages to the 16 rubric criteria. Leave unsupported items missing.</li>
-            <li>Score the same question in a separate call using the title, abstract, and results from model-directed Crossref queries.</li>
-            <li>Compare that score with the review-derived score where both are available.</li>
-          </ol>
-          <p class="note">Reference scores reflect GPT-6.2 Sol’s interpretation of reviewer text.</p>
         </div>
         <figure class="review-figure" aria-labelledby="review-chart-title">
           <h3 id="review-chart-title">Agreement within one point</h3>

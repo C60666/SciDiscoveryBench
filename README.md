@@ -53,7 +53,7 @@ Overall = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 �
 
 ## Peer-review alignment
 
-With literature retrieval, **50 of 52 submissions (96.2%)** with complete paired totals are within one point on the 0–10 scale. The Spearman rank correlation for these totals is 0.524.
+With literature retrieval, **50 of 52 submissions (96.2%)** with complete paired totals are within one point on the 0–10 scale.
 
 | Outcome | Paired papers | Within one point |
 | --- | ---: | ---: |

@@ -54,8 +54,6 @@ function bestScores(vectors) {
 
 function renderReviewChart() {
   const names = { Novelty: "Novelty", Feasibility: "Feasibility", Value: "Scientific value", Risk: "Research risk", Total: "Overall" };
-  byId("review-criterion-count").textContent = benchmark.reviewCoverage.items.toLocaleString("en-US");
-  byId("review-total-count").textContent = benchmark.reviewCoverage.totals;
   const rows = benchmark.review.map(([key, earlier, current]) => {
     const change = current - earlier;
     const signedChange = `${change > 0 ? "+" : ""}${change.toFixed(1)} pp`;
