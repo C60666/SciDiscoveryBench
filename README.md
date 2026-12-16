@@ -31,20 +31,20 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 ## Benchmark results
 
-All five generators share **2,000 paper–harness pairs**. We compare proposals with complete scores across all five generators. GPT-6.2 Sol judges the proposals without generator names, harness labels, or internal ratings.
+The benchmark contains **2,000 planned paper–harness pairs**. The comparison uses the **1,999 pairs** with complete scores across all five generators. GPT-6.2 Sol judges the proposals without generator names, harness labels, or internal ratings.
 
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-6.2 Sol | **6.936** | 6.573 | **7.572** | 7.190 | **4.633** |
-| Gemini 4 Neon | 6.649 | **7.030** | 6.436 | **7.295** | 5.710 |
-| Claude Sonnet 5.5 | 6.267 | 6.748 | 5.791 | 7.223 | 6.565 |
-| DeepSeek V4.1 Flash | 6.245 | 6.544 | 6.005 | 7.084 | 6.426 |
-| Qwen3.6-27B | 5.635 | 5.844 | 5.360 | 6.535 | 6.851 |
+| GPT-6.2 Sol | **6.937** | 6.573 | **7.572** | 7.190 | **4.633** |
+| Gemini 4 Neon | 6.658 | **7.030** | 6.436 | **7.295** | 5.710 |
+| Claude Sonnet 5.5 | 6.272 | 6.748 | 5.791 | 7.223 | 6.565 |
+| DeepSeek V4.1 Flash | 6.247 | 6.544 | 6.005 | 7.084 | 6.426 |
+| Qwen3.6-27B | 5.637 | 5.844 | 5.360 | 6.535 | 6.851 |
 
 Higher is better except for raw research risk. Qwen3.6-27B proposals come from an earlier generation protocol and use the same scoring rubric.
 
 - **Quality.** GPT-6.2 Sol leads in feasibility and has the lowest risk. Gemini 4 Neon leads in novelty and scientific value.
-- **Cost.** With GPT-6.2 Sol, IRIS and SciAgents differ by just 0.008 points in mean score. Their recorded charges per 100 proposals are USD 0.56 and USD 7.86, respectively.
+- **Cost.** With GPT-6.2 Sol, IRIS and SciAgents differ by just 0.009 points in mean score. Their recorded charges per 100 proposals are USD 0.56 and USD 7.86, respectively.
 
 [Compare harnesses](https://c60666.github.io/SciDiscoveryBench/#results) · [Explore costs and scores](https://c60666.github.io/SciDiscoveryBench/#efficiency)
 
@@ -54,7 +54,7 @@ Higher is better except for raw research risk. Qwen3.6-27B proposals come from a
 
 1. **Start from the same evidence.** Each workflow receives a structured summary of one paper. The corpus contains 25 papers each from computer science, mathematics, physics, and chemistry.
 2. **Propose one extension.** The [generation task](prompts/research_task.txt) asks for a question, its motivation, a hypothesis or conjecture, and a validation plan with explicit falsification criteria.
-3. **Score the proposal.** The [rubric](prompts/review_prompt.txt) assigns four criteria to each dimension. Each dimension is the mean of its four scores on a 0–10 scale. The total uses unrounded dimensions.
+3. **Score the proposal.** The [rubric](prompts/review_prompt.txt) assigns four criteria to each dimension. Each dimension is the mean of its four scores on a 0–10 scale. For the benchmark results, we recompute proposal totals from their recorded dimension scores and round after averaging across proposals.
 
 ```text
 Overall = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 − Risk)
