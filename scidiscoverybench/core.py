@@ -55,7 +55,8 @@ def rounded(value):
     return None if value is None else float(value.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
 
 
-def aggregate(subscores):
+def exact_scores(subscores):
+    """Validate the original criteria and compute unrounded Decimal scores."""
     if not isinstance(subscores, dict) or set(subscores) != set(SUBSCORES):
         raise ValueError('exactly 16 subscores are required')
     values = {k: _number(v, k, True) for k, v in subscores.items()}
@@ -67,6 +68,13 @@ def aggregate(subscores):
     raw['Total'] = None if any(raw[k] is None for k in DIMENSIONS) else (
         Decimal('0.30') * raw['Novelty'] + Decimal('0.30') * raw['Feasibility'] +
         Decimal('0.30') * raw['Value'] + Decimal('0.10') * (Decimal(10) - raw['Risk']))
+    return {'subscores': values, **raw}
+
+
+def aggregate(subscores):
+    """Retain the scorer's one-decimal output for single proposals."""
+    raw = exact_scores(subscores)
+    values = raw.pop('subscores')
     return {'subscores': {k: rounded(values[k]) for k in SUBSCORES},
             **{k: rounded(v) for k, v in raw.items()}}
 
@@ -119,5 +127,3 @@ def validate_submission(value):
         raise ValueError('scientific material is empty')
     # Identity and metadata are deliberately not sent to the reviewer.
     return {k: value[k] for k in ('id', 'system', 'paper_id', 'material')}
-
-

@@ -104,6 +104,10 @@ The scorer recomputes each dimension from four criteria. It uses unrounded dimen
 
 Rerun the same **scoring** command to reuse completed records and retry unfinished ones. A fully cached example reports `cached=1, pending=0`. Use a fresh output path after changing the material, model, endpoint, prompt, token budget, or response settings. Use one process per output file. Increase `--workers` only within your provider's rate limits. The default `--attempts 3` allows three attempts per submission, including the first request.
 
+## Aggregate benchmark results
+
+For comparisons across generators, use the [matched aggregation workflow](../RESULTS.md#aggregate-local-runs). Run it on the original scored JSONL files. It recomputes each score from the 16 subscores, keeps full precision and rounds only final group means. Averaging the one-decimal display fields can change the results.
+
 ## Troubleshooting
 
 | Symptom | What to check |

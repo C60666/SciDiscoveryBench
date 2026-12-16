@@ -31,13 +31,17 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 ## Benchmark results
 
+**v0.8** uses 1,999 of 2,000 planned paper–harness pairs. GPT-6.2 Sol evaluated anonymized proposals without external search. Four generators used the standardized task. Qwen3.6-27B used an earlier generation protocol.
+
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| GPT-6.2 Sol | **6.937** | 6.573 | **7.572** | 7.190 | **4.633** |
-| Gemini 4 Neon | 6.658 | **7.030** | 6.436 | **7.295** | 5.710 |
-| Claude Sonnet 5.5 | 6.272 | 6.748 | 5.791 | 7.223 | 6.565 |
-| DeepSeek V4.1 Flash | 6.247 | 6.544 | 6.005 | 7.084 | 6.426 |
-| Qwen3.6-27B | 5.637 | 5.844 | 5.360 | 6.535 | 6.851 |
+| GPT-6.2 Sol | **6.931** | 6.564 | **7.564** | 7.182 | **4.626** |
+| Gemini 4 Neon | 6.640 | **7.002** | 6.417 | **7.278** | 5.692 |
+| Claude Sonnet 5.5 | 6.261 | 6.734 | 5.778 | 7.210 | 6.553 |
+| DeepSeek V4.1 Flash | 6.239 | 6.533 | 5.995 | 7.075 | 6.416 |
+| Qwen3.6-27B | 5.628 | 5.833 | 5.349 | 6.524 | 6.841 |
+
+[Scores by harness and discipline, confidence intervals and costs](RESULTS.md) · [Aggregate local runs](RESULTS.md#aggregate-local-runs)
 
 ## How it works
 
@@ -45,7 +49,7 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 1. **Start from the same evidence.** Each workflow receives a structured summary of one paper. The corpus contains 25 papers each from computer science, mathematics, physics, and chemistry.
 2. **Propose one extension.** The [generation task](prompts/research_task.txt) asks for a question, its motivation, a hypothesis or conjecture, and a validation plan with explicit falsification criteria.
-3. **Score the proposal.** The [rubric](prompts/review_prompt.txt) assigns four criteria to each dimension. Each dimension is the mean of its four scores on a 0–10 scale. For the benchmark results, we recompute proposal totals from their recorded dimension scores and round after averaging across proposals.
+3. **Score the proposal.** The [rubric](prompts/review_prompt.txt) assigns four criteria to each dimension. Each dimension is the mean of its four scores on a 0–10 scale. For benchmark means, the [aggregation script](scripts/aggregate_results.py) uses the original 16 criterion scores and unrounded dimensions. Each matched pair has equal weight. We round only the final means and contrasts to three decimal places.
 
 ```text
 Overall = 0.30 × Novelty + 0.30 × Feasibility + 0.30 × Value + 0.10 × (10 − Risk)

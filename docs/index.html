@@ -32,7 +32,7 @@
     <dl class="shell facts">
       <div><dt>Source papers</dt><dd>100 <span>papers</span></dd></div>
       <div><dt>Research workflows</dt><dd>20 <span>harnesses</span></dd></div>
-      <div><dt>Generation models</dt><dd>5 <span>cohorts</span></dd></div>
+      <div><dt>Generation models</dt><dd>5 <span>models</span></dd></div>
       <div><dt>Rubric</dt><dd>16 <span>criteria</span></dd></div>
     </dl>
   </section>
@@ -50,17 +50,18 @@
   <section class="shell section" id="results" aria-labelledby="results-title">
     <header class="section-head">
       <h2 id="results-title">Benchmark Results</h2>
+      <p><strong>v0.8</strong> · The comparison includes 1,999 of 2,000 paper–harness pairs with complete scores across all five generators. <a href="https://github.com/C60666/SciDiscoveryBench/blob/main/RESULTS.md">View all results as text tables.</a></p>
     </header>
     <section class="figure key-findings" id="key-findings" aria-labelledby="key-findings-title">
       <h3 id="key-findings-title">Key Findings</h3>
       <ol class="findings-list">
         <li>
           <h4>No single model excels across all scientific dimensions.</h4>
-          <p>Generation models exhibit distinct strengths in scientific question discovery. The model achieving the highest feasibility score differs from the one leading in novelty and scientific value.</p>
+          <p>Generation models exhibit distinct strengths in scientific question discovery. GPT-6.2 Sol leads in feasibility (7.564). Gemini 4 Neon leads in novelty (7.002) and scientific value (7.278).</p>
         </li>
         <li>
           <h4>Higher generation costs do not necessarily yield better research questions.</h4>
-          <p>Under the same generation model, research harnesses achieve comparable overall scores despite substantially different generation costs, highlighting differences in cost-effectiveness.</p>
+          <p>With GPT-6.2 Sol, SciAgents costs about 14 times as much as IRIS. Their mean scores differ by 0.008 points, calculated from unrounded scores.</p>
         </li>
         <li>
           <h4>Automated evaluation shows alignment with peer-review evidence.</h4>
@@ -76,11 +77,11 @@
       <figure class="figure">
         <h3>Mean scores across generators</h3>
         <div class="result-view" tabindex="0" role="region" aria-label="Mean overall and dimension scores for the five generation models.">
-          <a href="site-assets/results/generator-means.webp" aria-label="Open full-size image. Mean overall and dimension scores for the five generation models.">
-            <img src="site-assets/results/generator-means.webp" width="2224" height="506" loading="lazy" alt="Mean overall and dimension scores for the five generation models.">
+          <a href="site-assets/results/generator-means.webp?v=08" aria-label="Open full-size image. Mean overall and dimension scores for the five generation models.">
+            <img src="site-assets/results/generator-means.webp?v=08" width="2224" height="506" loading="lazy" alt="Mean overall and dimension scores for the five generation models.">
           </a>
         </div>
-        <figcaption>Scores range from 0 to 10. Overall scores use the recorded dimension scores and are rounded after averaging. Highlighting marks the best score in each column. <a href="https://github.com/C60666/SciDiscoveryBench#benchmark-results">Read the text table on GitHub.</a></figcaption>
+        <figcaption>Scores range from 0 to 10. We compute totals from the 16 original ratings with no intermediate rounding. We round means and contrasts to three decimals. Highlighting marks the best score in each column. <a href="https://github.com/C60666/SciDiscoveryBench#benchmark-results">Read the text table on GitHub.</a></figcaption>
       </figure>
       <figure class="figure radar">
         <h3>Score profiles across 16 criteria</h3>
@@ -96,27 +97,27 @@
     <figure class="figure comparison matrix">
       <h3>Harness × generator overall scores</h3>
       <div class="result-view" tabindex="0" role="region" aria-label="Heatmap of overall scores for 20 research harnesses and five generation models.">
-        <a href="site-assets/results/harness-matrix-overall.webp" aria-label="Open full-size image. Heatmap of overall scores for 20 research harnesses and five generation models.">
-          <img src="site-assets/results/harness-matrix-overall.webp" width="2224" height="1482" loading="lazy" alt="Heatmap of overall scores for 20 research harnesses and five generation models.">
+        <a href="site-assets/results/harness-matrix-overall.webp?v=08" aria-label="Open full-size image. Heatmap of overall scores for 20 research harnesses and five generation models.">
+          <img src="site-assets/results/harness-matrix-overall.webp?v=08" width="2224" height="1482" loading="lazy" alt="Heatmap of overall scores for 20 research harnesses and five generation models.">
         </a>
       </div>
-      <figcaption>Bold marks the best generator in each row. Darker cells indicate higher overall scores.</figcaption>
+      <figcaption>Bold marks the best generator in each row. AI-Researcher (Stanford) has 99 matched papers. Each other harness has 100.</figcaption>
     </figure>
     <figure class="figure comparison">
       <h3>Mean score by discipline</h3>
       <div class="result-view" tabindex="0" role="region" aria-label="Mean overall scores of the five generators across the four disciplines.">
-        <a href="site-assets/results/discipline-means.webp" aria-label="Open full-size image. Mean overall scores of the five generators across the four disciplines.">
-          <img src="site-assets/results/discipline-means.webp" width="2224" height="362" loading="lazy" alt="Mean overall scores of the five generators across the four disciplines.">
+        <a href="site-assets/results/discipline-means.webp?v=08" aria-label="Open full-size image. Mean overall scores of the five generators across the four disciplines.">
+          <img src="site-assets/results/discipline-means.webp?v=08" width="2224" height="362" loading="lazy" alt="Mean overall scores of the five generators across the four disciplines.">
         </a>
       </div>
-      <figcaption>Each discipline contributes 25 source papers.</figcaption>
+      <figcaption>Each discipline contributes 25 papers. Computer science has 499 matched pairs and each other discipline has 500.</figcaption>
     </figure>
   </section>
 
   <section class="shell section" id="benchmark" aria-labelledby="benchmark-title">
     <header class="section-head">
       <h2 id="benchmark-title">How the benchmark works</h2>
-      <p>Given a structured summary, each harness proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. The shared schema lets us compare the final proposals across systems.</p>
+      <p>Given a structured summary, each harness proposes one new question with a motivation, hypothesis or conjecture, distinction from the source work, validation plan, expected contribution, and assumptions and risks. Four generators used the shared schema. We evaluated archived Qwen3.6-27B proposals from an earlier protocol with the same rubric.</p>
     </header>
     <figure class="figure workflow">
       <a href="site-assets/benchmark-workflow-detailed.webp?v=3" aria-label="Open the benchmark workflow diagram at full resolution">
@@ -127,7 +128,7 @@
     <div class="split dataset">
       <div>
         <h3>The 100-paper sample</h3>
-        <p>All 20 harnesses and five generator cohorts use the same 100 source papers, with 25 papers in each discipline.</p>
+        <p>All 20 harnesses and five generators use the same 100 source papers, with 25 papers in each discipline.</p>
         <table class="plain">
           <thead><tr><th scope="col">Discipline</th><th scope="col">Papers</th></tr></thead>
           <tbody>
@@ -184,11 +185,11 @@
       </header>
       <figure class="figure">
         <div class="result-view" tabindex="0" role="region" aria-label="Scatter plot of cost per proposal versus mean overall score for 20 GPT-6.2 Sol harnesses.">
-          <a href="site-assets/results/generation-cost.webp" aria-label="Open full-size image. Scatter plot of cost per proposal versus mean overall score for 20 GPT-6.2 Sol harnesses.">
-            <img src="site-assets/results/generation-cost.webp" width="2224" height="1322" loading="lazy" alt="Scatter plot of cost per proposal versus mean overall score for 20 GPT-6.2 Sol harnesses.">
+          <a href="site-assets/results/generation-cost.webp?v=08" aria-label="Open full-size image. Scatter plot of cost per proposal versus mean overall score for 20 GPT-6.2 Sol harnesses.">
+            <img src="site-assets/results/generation-cost.webp?v=08" width="2224" height="1322" loading="lazy" alt="Scatter plot of cost per proposal versus mean overall score for 20 GPT-6.2 Sol harnesses.">
           </a>
         </div>
-        <figcaption>Costs are generation API charges in USD per proposal on a log scale. The vertical axis shows the mean overall score under the shared evaluator.</figcaption>
+        <figcaption>Costs are generation API charges in USD per proposal on a log scale. The vertical axis shows the mean overall score over matched pairs. We calculate differences before rounding the displayed scores.</figcaption>
       </figure>
     </div>
   </section>
