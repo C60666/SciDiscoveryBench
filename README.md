@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://c60666.github.io/SciDiscoveryBench/">🌐 Project site</a> &nbsp;·&nbsp;
-  <a href="https://c60666.github.io/SciDiscoveryBench/#results">📊 Interactive results</a> &nbsp;·&nbsp;
+  <a href="https://c60666.github.io/SciDiscoveryBench/#results">📊 Result figures</a> &nbsp;·&nbsp;
   <a href="data/papers.jsonl">📚 Papers</a> &nbsp;·&nbsp;
   <a href="prompts/README.md">📝 Prompts</a> &nbsp;·&nbsp;
   <a href="examples/README.md">🛠️ Scoring guide</a>

@@ -61,6 +61,11 @@ td { font-variant-numeric: tabular-nums; }
 .figure { margin: 0; min-width: 0; background: #fff; border: 1px solid var(--line); padding: clamp(13px, 2vw, 23px); }
 .figure h3 { margin-bottom: 15px; }
 .figure img { display: block; width: 100%; height: auto; }
+.result-view { overflow-x: auto; }
+.result-view a { display: block; cursor: zoom-in; }
+.result-view img { display: block; width: 100%; min-width: 600px; height: auto; }
+.review-figure .result-view { margin-top: 15px; }
+.review-figure .result-view img { min-width: 510px; }
 .figure figcaption { font-size: .85rem; color: var(--muted); margin-top: 13px; }
 .workflow { margin-bottom: 24px; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
