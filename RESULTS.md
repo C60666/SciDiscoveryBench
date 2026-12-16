@@ -2,13 +2,11 @@
 
 [Generator means](README.md#benchmark-results) · [Figures](https://c60666.github.io/SciDiscoveryBench/#results) · [Aggregation code](scripts/aggregate_results.py)
 
-All five generators share 1,999 paper–harness pairs. One Claude proposal from AI-Researcher (Stanford) in computer science could not be scored. We excluded this pair for every generator. The sample includes 9,995 scored proposals.
-
 We average the four original ratings in each dimension, calculate each proposal's weighted score and average across matched pairs. The weights are 30% each for novelty, feasibility and scientific value, plus 10% for 10 minus raw risk. Only the final reported means and contrasts are rounded to three decimal places, with ties rounded half up. Earlier summaries used rounded inputs.
 
 ## Mean overall scores by discipline
 
-Each discipline contributes 25 papers. Computer science includes 499 matched pairs and each other discipline includes 500.
+Each discipline contributes 25 papers.
 
 | Generator | Computer science | Mathematics | Physics | Chemistry |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,30 +18,30 @@ Each discipline contributes 25 papers. Computer science includes 499 matched pai
 
 ## Mean overall scores by harness
 
-Rows follow the unrounded GPT-6.2 Sol means. Bold marks the highest score within each row. The Qwen cohort used an earlier generation protocol.
+Rows follow the unrounded GPT-6.2 Sol means. Bold marks the highest score within each row.
 
-| Harness | Matched papers | GPT-6.2 Sol | Gemini 4 Neon | Claude Sonnet 5.5 | DeepSeek V4.1 Flash | Qwen3.6-27B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| IRIS | 100 | **7.096** | 6.718 | 6.362 | 6.273 | 5.648 |
-| AI-Researcher (Stanford) | 99 | **7.092** | 6.491 | 5.918 | 6.151 | 5.613 |
-| SciAgents | 100 | **7.087** | 6.572 | 6.059 | 5.784 | 5.858 |
-| IDEAgent | 100 | **7.086** | 6.714 | 6.086 | 5.839 | 5.514 |
-| SciPIP | 100 | **7.080** | 6.485 | 6.149 | 6.204 | 5.176 |
-| EvoScientist | 100 | **7.065** | 6.727 | 6.387 | 6.374 | 5.799 |
-| NOVA | 100 | **7.008** | 6.660 | 6.172 | 6.326 | 5.541 |
-| ResearchAgent | 100 | **7.008** | 6.700 | 6.352 | 6.428 | 5.589 |
-| SciMON | 100 | **7.006** | 6.672 | 6.306 | 6.402 | 5.761 |
-| CycleResearcher | 100 | **6.931** | 6.658 | 6.339 | 6.294 | 5.994 |
-| AI Scientist (Sakana) | 100 | **6.899** | 6.682 | 6.425 | 6.304 | 5.766 |
-| CoI-Agent | 100 | **6.893** | 6.595 | 6.296 | 6.306 | 5.546 |
-| AI-Researcher (HKUDS) | 100 | **6.882** | 6.632 | 6.342 | 6.344 | 5.274 |
-| MOOSE | 100 | **6.882** | 6.632 | 6.273 | 6.213 | 5.632 |
-| DiscoveryRSI | 100 | **6.844** | 6.692 | 6.285 | 6.279 | 5.622 |
-| DeepScientist | 100 | **6.840** | 6.711 | 6.298 | 6.354 | 5.851 |
-| Dr-Claw | 100 | **6.812** | 6.607 | 6.334 | 6.285 | 5.793 |
-| AutoResearchClaw | 100 | **6.789** | 6.642 | 6.344 | 6.264 | 5.577 |
-| IdeaScientist | 100 | **6.696** | 6.543 | 6.156 | 6.039 | 5.326 |
-| InfAL | 100 | 6.620 | **6.661** | 6.341 | 6.326 | 5.676 |
+| Harness | GPT-6.2 Sol | Gemini 4 Neon | Claude Sonnet 5.5 | DeepSeek V4.1 Flash | Qwen3.6-27B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| IRIS | **7.096** | 6.718 | 6.362 | 6.273 | 5.648 |
+| AI-Researcher (Stanford) | **7.092** | 6.491 | 5.918 | 6.151 | 5.613 |
+| SciAgents | **7.087** | 6.572 | 6.059 | 5.784 | 5.858 |
+| IDEAgent | **7.086** | 6.714 | 6.086 | 5.839 | 5.514 |
+| SciPIP | **7.080** | 6.485 | 6.149 | 6.204 | 5.176 |
+| EvoScientist | **7.065** | 6.727 | 6.387 | 6.374 | 5.799 |
+| NOVA | **7.008** | 6.660 | 6.172 | 6.326 | 5.541 |
+| ResearchAgent | **7.008** | 6.700 | 6.352 | 6.428 | 5.589 |
+| SciMON | **7.006** | 6.672 | 6.306 | 6.402 | 5.761 |
+| CycleResearcher | **6.931** | 6.658 | 6.339 | 6.294 | 5.994 |
+| AI Scientist (Sakana) | **6.899** | 6.682 | 6.425 | 6.304 | 5.766 |
+| CoI-Agent | **6.893** | 6.595 | 6.296 | 6.306 | 5.546 |
+| AI-Researcher (HKUDS) | **6.882** | 6.632 | 6.342 | 6.344 | 5.274 |
+| MOOSE | **6.882** | 6.632 | 6.273 | 6.213 | 5.632 |
+| DiscoveryRSI | **6.844** | 6.692 | 6.285 | 6.279 | 5.622 |
+| DeepScientist | **6.840** | 6.711 | 6.298 | 6.354 | 5.851 |
+| Dr-Claw | **6.812** | 6.607 | 6.334 | 6.285 | 5.793 |
+| AutoResearchClaw | **6.789** | 6.642 | 6.344 | 6.264 | 5.577 |
+| IdeaScientist | **6.696** | 6.543 | 6.156 | 6.039 | 5.326 |
+| InfAL | 6.620 | **6.661** | 6.341 | 6.326 | 5.676 |
 
 ## GPT-6.2 Sol generation costs and uncertainty
 

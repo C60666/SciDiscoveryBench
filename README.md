@@ -31,8 +31,6 @@ These findings highlight the limitations of evaluating scientific discovery syst
 
 ## Benchmark results
 
-**v0.8** uses 1,999 of 2,000 planned paper–harness pairs. GPT-6.2 Sol evaluated anonymized proposals without external search. Four generators used the standardized task. Qwen3.6-27B used an earlier generation protocol.
-
 | Generation model | Overall ↑ | Novelty ↑ | Feasibility ↑ | Scientific value ↑ | Research risk ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6.2 Sol | **6.931** | 6.564 | **7.564** | 7.182 | **4.626** |
@@ -40,8 +38,6 @@ These findings highlight the limitations of evaluating scientific discovery syst
 | Claude Sonnet 5.5 | 6.261 | 6.734 | 5.778 | 7.210 | 6.553 |
 | DeepSeek V4.1 Flash | 6.239 | 6.533 | 5.995 | 7.075 | 6.416 |
 | Qwen3.6-27B | 5.628 | 5.833 | 5.349 | 6.524 | 6.841 |
-
-[Scores by harness and discipline, confidence intervals and costs](RESULTS.md) · [Aggregate local runs](RESULTS.md#aggregate-local-runs)
 
 ## How it works
 
