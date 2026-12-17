@@ -1,6 +1,4 @@
-<h1 align="center">SciDiscoveryBench</h1>
-
-<p align="center"><strong>Benchmark for AI Scientific Discovery Process</strong></p>
+<h1 align="center">SciDiscoveryBench: Evaluating Scientific Question Discovery in AI Research harness</h1>
 
 <p align="center">
   <a href="https://c60666.github.io/SciDiscoveryBench/">🌐 Project site</a> &nbsp;·&nbsp;
