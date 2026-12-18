@@ -1,4 +1,4 @@
-# SciDiscoveryBench v0.8 · Main benchmark
+# SciDiscoveryBench v0.9 · Main benchmark
 
 [Generator means](README.md#benchmark-results) · [Figures](https://c60666.github.io/SciDiscoveryBench/#results) · [Aggregation code](scripts/aggregate_results.py)
 
